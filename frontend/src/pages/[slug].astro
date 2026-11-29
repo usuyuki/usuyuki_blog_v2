@@ -26,7 +26,10 @@ import { getPublicTags } from "~/libs/helper/articleCell";
 import { formatDotDate } from "~/libs/helper/formatDotDate";
 import { generateTOC } from "~/libs/helper/generateTOC";
 import { highlightCodeBlocks } from "~/libs/helper/highlightCodeBlocks";
-import { judgeWpArticle } from "~/libs/helper/judgeWpArticle";
+import {
+  judgeWpArticle,
+  judgeWpArticleByPublishedAt,
+} from "~/libs/helper/judgeWpArticle";
 import { getImageDimensions } from "~/libs/helper/getImageDimensions";
 import { buildFixedOgpMeta } from "~/libs/helper/ogpMeta";
 import { optimizeGhostImageUrl } from "~/libs/helper/optimizeGhostImages";
@@ -128,9 +131,11 @@ const headMeta = {
     : buildFixedOgpMeta()),
 };
 
+// 本文にWordPressの目次(toc_container)があるか。ある記事では本文冒頭のインライン目次を出さない
 const isWpArticle = judgeWpArticle(post.html || "");
-// WP記事は見出しにidがないため、テキストからidを生成して付与する
-const headingProcessedHtml = isWpArticle
+// WP記事は見出しにidがないため、テキストからidを生成して付与する。
+// 本文の目次を消した記事でもidを付けられるよう、目次の有無ではなく公開日で判定する
+const headingProcessedHtml = judgeWpArticleByPublishedAt(post.published_at)
   ? addHeadingIds(post.html || "")
   : post.html || "";
 const tocList: TOCType[] = generateTOC(headingProcessedHtml);
