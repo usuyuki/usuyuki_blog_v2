@@ -136,12 +136,8 @@ document.addEventListener("astro:page-load", () => {
     return;
   }
 
-  // 監視対象: 通常は本文冒頭の目次(toc-inline)、WordPress記事は本文内に独自目次があるため記事ヘッダーを見る
-  const observeTargetId =
-    floatButton.dataset.tocObserveTarget === "header"
-      ? "article-header"
-      : "toc-inline-wrapper";
-  const observeTarget = document.getElementById(observeTargetId);
+  // 監視対象: 本文冒頭の目次(toc-inline)
+  const observeTarget = document.getElementById("toc-inline-wrapper");
   if (!observeTarget) {
     return;
   }
