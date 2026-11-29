@@ -68,29 +68,3 @@ th {
 .wp-block-image {
   margin: 24px auto;
 }
-/* 目次 */
-#toc_container {
-  font-size: 16px;
-  margin: 8px auto;
-  padding: 16px;
-  border: var(--bw) solid var(--color-ink);
-}
-#toc_container a {
-  font-size: 20px;
-}
-.toc_title {
-  font-size: 1.4rem;
-  text-align: center;
-  font-weight: bold;
-}
-.toc_list ul {
-  margin-left: 1rem;
-}
-.toc_list li {
-  margin: 0.5rem 0;
-}
-
-/* blogCommonのaタグ装飾の上書き */
-#toc_container .toc_list a {
-  color: var(--color-ink);
-}
