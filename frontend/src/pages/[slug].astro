@@ -429,11 +429,13 @@ const articleUrl = `${getFrontendUrl()}${Astro.url.pathname}`;
 			width: 7px;
 			height: 7px;
 			border-radius: 50%;
-			background: var(--color-orange);
+			background: var(--color-accent);
 			flex: none;
 		}
 		.toc-float-button:hover {
-			background: var(--color-orange);
+			/* アクセント色は明るく白文字が読めないため、文字を黒にする */
+			color: var(--color-ink);
+			background: var(--color-accent);
 		}
 		.toc-float-button:hover::before {
 			background: var(--color-paper);
@@ -528,7 +530,7 @@ const articleUrl = `${getFrontendUrl()}${Astro.url.pathname}`;
 			top: 0;
 			bottom: 0;
 			width: 3px;
-			background: var(--color-orange);
+			background: var(--color-accent);
 		}
 	}
 </style>

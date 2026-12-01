@@ -234,8 +234,8 @@
 				{#each reactions as reaction (reaction.emoji)}
 					<button
 						class="flex items-center gap-1 px-3 py-1.5 border text-sm transition-all duration-150 min-w-11 min-h-11 cursor-pointer"
-						class:bg-orange-50={reaction.reacted}
-						class:border-orange={reaction.reacted}
+						class:reacted={reaction.reacted}
+						class:border-accent={reaction.reacted}
 						class:border-gray-300={!reaction.reacted}
 						class:bounce={bouncing === reaction.emoji}
 						onclick={() => toggleReaction(reaction.emoji)}
@@ -321,6 +321,11 @@
 		animation: bounce 0.3s ease;
 	}
 
+	/* 自分がリアクション済みの絵文字。絵文字ピッカーの選択中の背景と同じ薄いアクセント色にする */
+	.reacted {
+		background: color-mix(in srgb, var(--color-accent) 15%, var(--color-paper));
+	}
+
 	/* 画面幅が狭い場合はビューポート中央に固定表示 */
 	.picker-centered {
 		position: fixed;
@@ -335,15 +340,15 @@
 		--border-radius: 0;
 		--background: var(--color-paper);
 		--border-color: var(--color-ink);
-		--button-active-background: color-mix(in srgb, var(--color-orange) 15%, var(--color-paper));
+		--button-active-background: color-mix(in srgb, var(--color-accent) 15%, var(--color-paper));
 		--button-hover-background: var(--color-gray);
 		--category-font-color: var(--color-muted);
 		--emoji-padding: 0.4rem;
-		--indicator-color: var(--color-orange);
+		--indicator-color: var(--color-accent);
 		--input-border-color: var(--color-ink);
 		--input-font-color: var(--color-ink);
 		--input-placeholder-color: var(--color-muted);
-		--outline-color: var(--color-orange);
+		--outline-color: var(--color-accent);
 		--skintone-border-radius: 0;
 	}
 </style>

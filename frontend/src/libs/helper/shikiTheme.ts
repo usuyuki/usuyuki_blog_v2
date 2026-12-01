@@ -32,13 +32,13 @@ export const usuyukiEditorialShikiTheme: ThemeRegistrationRaw = {
     {
       scope: ["constant.numeric", "constant.language", "constant.character"],
       settings: {
-        foreground: "#ff5c00", // --color-orange (アクセント)
+        foreground: "#60f0e1", // --color-accent (アクセント)
       },
     },
     {
       scope: ["keyword", "storage", "keyword.control"],
       settings: {
-        foreground: "#ff5c00", // --color-orange (アクセント)
+        foreground: "#60f0e1", // --color-accent (アクセント)
         fontStyle: "bold",
       },
     },
