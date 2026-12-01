@@ -104,11 +104,11 @@ The frontend follows Atomic Design principles:
 
 エディトリアル(新聞・雑誌)調のデザイン。原典は `wire/` のワイヤーフレーム3枚(トップ・記事一覧・記事詳細のHTML)。
 
-- **デザイントークン**: `frontend/src/styles/tailwind.css` の `@theme` で定義 — `--color-ink: #141414`(文字・罫線)/ `--color-paper: #ffffff`(背景)/ `--color-gray: #f4f3f0` / `--color-orange: #ff5c00`(アクセント)/ `--font-display`・`--font-en`(システムサンセリフ。Webフォントは使わない)
+- **デザイントークン**: `frontend/src/styles/tailwind.css` の `@theme` で定義 — `--color-ink: #141414`(文字・罫線)/ `--color-paper: #ffffff`(背景)/ `--color-gray: #f4f3f0` / `--color-accent: #12c4b1`(アクセント)/ `--font-display`・`--font-en`(システムサンセリフ。Webフォントは使わない)
 - **共通変数**: `frontend/src/styles/global.css` — `--bw: 2px`(基本罫線幅)/ `--max-w: 1240px`(`.container` の最大幅)/ `--article-max-width: 760px` / `--font-ja-heading`(英数字も日本語フォントで描画する太字用。本文フォントは英数字がHelveticaになり、太字だと日本語と太さ・大きさがずれるため、h1〜h6の既定書体とし、本文の`strong`/`b`・タグ一覧・前後記事タイトルなど見出し以外の太字にも指定する。英字だけの見出しは`--font-display`を使う)
 - **目次**: `molecule/article/ArticleToc.astro` は `numberTOC`(`libs/helper/generateTOC.ts`)で見出し階層に応じた番号(`1` / `2.1` / `2.1.1`)を振る。見出しレベルが飛んでも空の階層は作らない
 - **原則**: 角丸なし(`rounded-*` を使わない)、2px罫線で構造を見せる、英字見出しは900ウェイト+letter-spacing、ホバーは黒反転か下線
-- **スクロールバー**: ページ内のスクロール領域(目次・リアクション一覧・表・コードブロック等)は `global.css` で6px・角なし・オレンジ(`--color-orange`)のつまみ・グレー(`--color-border-light`)のレールに統一(黒だと罫線や本文に紛れて気付きにくく、レールが無いとスクロールできる範囲が分からないため。黒背景のコードブロックだけレールを`--color-ink-border`にする)。Chrome/Safariは`::-webkit-scrollbar`で描き、標準の`scrollbar-width`/`scrollbar-color`は`@supports (-moz-appearance: none)`でFirefoxだけに当てる(標準プロパティを指定するとChromeが`::-webkit-scrollbar`を無視して丸いつまみになるため)。ページ全体のスクロールバーは変えない
+- **スクロールバー**: ページ内のスクロール領域(目次・リアクション一覧・表・コードブロック等)は `global.css` で6px・角なし・アクセント色(`--color-accent`)のつまみ・グレー(`--color-border-light`)のレールに統一(黒だと罫線や本文に紛れて気付きにくく、レールが無いとスクロールできる範囲が分からないため。黒背景のコードブロックだけレールを`--color-ink-border`にする)。Chrome/Safariは`::-webkit-scrollbar`で描き、標準の`scrollbar-width`/`scrollbar-color`は`@supports (-moz-appearance: none)`でFirefoxだけに当てる(標準プロパティを指定するとChromeが`::-webkit-scrollbar`を無視して丸いつまみになるため)。ページ全体のスクロールバーは変えない
 - **レイアウト**: `main` はフルブリード。各セクションが内側に `.container` を持つ
 - **共通シェル**: `molecule/header/SiteHeader.astro`(sticky、ハンバーガー、Google検索フォーム。ナビは TOP/ALL/TAGS/ABOUT)+ `atom/footer/SiteFooter.astro`(黒ベタ+巨大タイポ。RSSリンクはフッターのSite Mapに配置)
 - **記事セル**: `molecule/articleArchive/ArticleCell.astro`(+`ArticleCellGrid.astro`)をトップ/一覧/タグ/関連記事で共用。外部記事(Qiita/Zenn)はソース名バッジ付きで外部リンク。`transition` propで記事詳細ページとのView Transitions連携(サムネ・タイトルのクロスフェード)を個別に有効化できる(`transition:name`は値をundefinedにしても要素の自動生成名が残ってしまうため、Astroコンパイラの制約でJSX側の分岐で出し分けている)
@@ -126,7 +126,7 @@ The frontend follows Atomic Design principles:
 - `frontend/src/libs/helper/articleCell.ts` - 記事セルのリンク・View Transitions名・サムネ代替・公開タグ抽出(`getPublicTags`)・画像フォールバック(`IMAGE_FALLBACK_ONERROR`)のヘルパー
 - `frontend/src/libs/helper/getImageDimensions.ts` - 画像URLをfetchしsharpで幅・高さを取得(`og:image:width`/`height`用、1時間キャッシュ、fetchは5秒でタイムアウト)。Misskeyなど外部サービスのOGPプレビュー生成がサイズ情報を要求するため記事詳細ページ(`[slug].astro`)で使用
 - `frontend/src/libs/helper/highlightCodeBlocks.ts` - 記事本文HTML中の`<pre><code class="language-XXX">`をjsdomで検出し、`language-mermaid`は`<pre class="mermaid">`(クライアント側`mermaidRenderer.ts`が描画)に、`language-chart`は`renderChart.ts`でSVGのグラフに、それ以外は[Shiki](https://shiki.style/)でSSR時にハイライト済みHTMLへ変換する。未対応言語は例外を吸収しプレーンテキストのまま維持([ADR-00002](./adr/00002-mermaid-and-syntax-highlight.md)参照)
-- `frontend/src/libs/helper/renderChart.ts` - 記事本文のグラフ。Ghostのコードカードで言語を`chart`にしてJSONを書くと、SSR時にSVGの`<figure class="chart">`に変換する(クライアントJS・ライブラリ不要)。JSONが不正ならwarnログを出してコードブロックのまま残す。色はSVGに直書きせず`chart-series-0〜3`のクラスで付け、`blogCommon.css`でオレンジ→黒→グレー→薄いグレーの順に塗る(5つ目からは繰り返す)。スマホ幅では文字が潰れないよう最低幅440pxで枠内を横スクロールさせる。横軸のラベルが重なるときは間引く。円グラフの扇形が4n+1個なら最後を2色目にし(最初と同じ色で隣り合うため)、凡例の割合は合計が100%になるよう丸める。キャプション付きのコードカードはカードごと置き換える
+- `frontend/src/libs/helper/renderChart.ts` - 記事本文のグラフ。Ghostのコードカードで言語を`chart`にしてJSONを書くと、SSR時にSVGの`<figure class="chart">`に変換する(クライアントJS・ライブラリ不要)。JSONが不正ならwarnログを出してコードブロックのまま残す。色はSVGに直書きせず`chart-series-0〜3`のクラスで付け、`blogCommon.css`でアクセント色→黒→グレー→薄いグレーの順に塗る(5つ目からは繰り返す)。スマホ幅では文字が潰れないよう最低幅440pxで枠内を横スクロールさせる。横軸のラベルが重なるときは間引く。円グラフの扇形が4n+1個なら最後を2色目にし(最初と同じ色で隣り合うため)、凡例の割合は合計が100%になるよう丸める。キャプション付きのコードカードはカードごと置き換える
 
   | キー | 内容 |
   | --- | --- |
@@ -140,7 +140,7 @@ The frontend follows Atomic Design principles:
 - `frontend/src/pages/dev/` - 執筆者用ページ。`/dev`が一覧、`/dev/chart-preview`がグラフのプレビュー(chartのJSONを貼ると記事本文と同じ見た目で描画し、PC幅/スマホ幅を切り替えられる)。Ghostの下書きはContent APIで取得できず公開するまで本番で確認できないため用意している。ページを増やしたら`dev/index.astro`の`DEV_PAGES`に足す
 - `frontend/src/libs/devPageAuth.ts` - `/dev`配下のアクセス判定(`middleware.ts`から呼ぶ)。`DEV_PAGES_AUTH_DISABLED=true`(開発用の`compose.yml`でだけ指定)なら認証なし、それ以外は`DEV_PAGES_BASIC_AUTH_USER`/`DEV_PAGES_BASIC_AUTH_PASSWORD`のBasic認証で、未設定なら404。`import.meta.env.DEV`は開発用コンテナでビルドすると本番用の成果物でもtrueになるため使わない。レスポンスには`X-Robots-Tag: noindex`と`Cache-Control: private, no-store`を付ける
 
-- `frontend/src/libs/helper/shikiTheme.ts` - `--color-ink`/`--color-orange`等の既存デザイントークンに合わせたカスタムShikiテーマ(`usuyuki-editorial`)
+- `frontend/src/libs/helper/shikiTheme.ts` - `--color-ink`/`--color-accent`等の既存デザイントークンに合わせたカスタムShikiテーマ(`usuyuki-editorial`)
 - `frontend/src/libs/helper/ogpMeta.ts` - `buildFixedOgpMeta()`で固定OGP画像(`images/ogp/ogp.png`)のog:image/width/heightをまとめて返す。トップ・404・タグ一覧など固定画像を使う全ページ、および記事詳細で`feature_image`が無い/サイズ取得に失敗した場合のフォールバックで共用
 - `frontend/src/libs/rssClient.ts` - RSS feed processing for external blogs (Zenn, note, etc.)
 - `frontend/src/libs/qiitaClient.ts` - Qiita API v2 client with pagination and caching (full article history)

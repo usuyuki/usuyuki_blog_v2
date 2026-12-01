@@ -5,7 +5,7 @@
     @apply mx-auto my-2 p-4 md:w-4/5 border-2 border-ink hover:bg-gray duration-150;
   }
   .kg-callout-card {
-    @apply flex my-4 px-2 py-4 border-2 w-full items-center border-orange;
+    @apply flex my-4 px-2 py-4 border-2 w-full items-center border-accent;
   }
   .kg-callout-emoji {
     @apply p-2 text-2xl font-bold mr-2;
