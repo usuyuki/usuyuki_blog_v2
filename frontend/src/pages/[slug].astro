@@ -462,12 +462,6 @@ const articleUrl = `${getFrontendUrl()}${Astro.url.pathname}`;
 		:global(body:has(.site-header.header-hidden)) .toc-modal {
 			top: 0;
 		}
-		/* iOSでは上端の白い帯(.status-bar-guard)が重なるため、その直下から覆う */
-		@supports (-webkit-touch-callout: none) {
-			:global(body:has(.site-header.header-hidden)) .toc-modal {
-				top: var(--status-bar-guard-height);
-			}
-		}
 		.toc-modal.open {
 			pointer-events: auto;
 		}

@@ -60,7 +60,7 @@ const isCurrent = (href: string): boolean => {
 <script src="../../../scripts/hideHeaderOnScroll.ts"></script>
 
 <style>
-	/* iOS 26以降のSafariは画面上端に接した不透明なfixed要素の背景色でステータスバーを塗るため、ヘッダーと別に常に出す(疑似要素とstickyは拾われない) */
+	/* iOS 26以降のSafariは画面上端に接した不透明なfixed要素の背景色でステータスバーを塗るため、ヘッダーと別に出す(疑似要素とstickyは拾われない) */
 	.status-bar-guard {
 		display: none;
 	}
@@ -76,6 +76,10 @@ const isCurrent = (href: string): boolean => {
 			height: var(--status-bar-guard-height);
 			background: var(--color-paper);
 			pointer-events: none;
+		}
+		/* ヘッダーが隠れている間は帯も消し、ステータスバーの裏に本文を見せる。ヘッダーを出すときは上の隙間も白で埋める */
+		.status-bar-guard:has(+ .site-header.header-hidden:not(:has(:focus-visible, .global-nav.open))) {
+			display: none;
 		}
 	}
 	.site-header {
