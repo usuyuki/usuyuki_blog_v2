@@ -20,6 +20,7 @@ const isCurrent = (href: string): boolean => {
 };
 ---
 
+<div class="status-bar-guard" aria-hidden="true"></div>
 <header class="site-header">
 	<div class="container header-inner">
 		<a class="brand" href="/">
@@ -56,8 +57,27 @@ const isCurrent = (href: string): boolean => {
 </header>
 
 <script src="../../../scripts/globalNav.ts"></script>
+<script src="../../../scripts/hideHeaderOnScroll.ts"></script>
 
 <style>
+	/* iOS 26以降のSafariは画面上端に接した不透明なfixed要素の背景色でステータスバーを塗るため、ヘッダーと別に常に出す(疑似要素とstickyは拾われない) */
+	.status-bar-guard {
+		display: none;
+	}
+	/* -webkit-touch-callout はiOSのWebKitだけが対応するため、iOS以外で上端に白い隙間を出さない判定に使う */
+	@supports (-webkit-touch-callout: none) {
+		.status-bar-guard {
+			display: block;
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 110;
+			height: var(--status-bar-guard-height);
+			background: var(--color-paper);
+			pointer-events: none;
+		}
+	}
 	.site-header {
 		position: sticky;
 		top: 0;
@@ -65,6 +85,18 @@ const isCurrent = (href: string): boolean => {
 		isolation: isolate;
 		background: var(--color-paper);
 		border-bottom: var(--bw) solid var(--color-ink);
+		transition: transform 0.25s ease;
+	}
+	/* 下へスクロールしている間は隠す(hideHeaderOnScroll.ts)。キーボードでヘッダー内にフォーカスしたときとメニューを開いている間は出す。
+	   隠れたままキーボードでメニューを開くとスクロールが起きずheader-hiddenが残るため、メニューの状態もCSSで見る。
+	   transformは隠すときだけ付ける。常に付けるとposition: fixedのメニュー(.global-nav)の基準がヘッダーに変わるため */
+	.site-header.header-hidden:not(:has(:focus-visible, .global-nav.open)) {
+		transform: translateY(-100%);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.site-header {
+			transition: none;
+		}
 	}
 	.header-inner {
 		display: flex;
