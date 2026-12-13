@@ -56,6 +56,7 @@ const isCurrent = (href: string): boolean => {
 </header>
 
 <script src="../../../scripts/globalNav.ts"></script>
+<script src="../../../scripts/hideHeaderOnScroll.ts"></script>
 
 <style>
 	.site-header {
@@ -65,6 +66,17 @@ const isCurrent = (href: string): boolean => {
 		isolation: isolate;
 		background: var(--color-paper);
 		border-bottom: var(--bw) solid var(--color-ink);
+		transition: transform 0.25s ease;
+	}
+	/* 下へスクロールしている間は隠す(hideHeaderOnScroll.ts)。キーボードでヘッダー内にフォーカスしたときは出す。
+	   transformは隠すときだけ付ける。常に付けるとposition: fixedのメニュー(.global-nav)の基準がヘッダーに変わるため */
+	.site-header.header-hidden:not(:has(:focus-visible)) {
+		transform: translateY(-100%);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.site-header {
+			transition: none;
+		}
 	}
 	.header-inner {
 		display: flex;
