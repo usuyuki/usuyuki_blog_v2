@@ -18,6 +18,9 @@ document.addEventListener("astro:page-load", () => {
     { once: true },
   );
 
+  // SiteHeader.astroでハンバーガーメニューに切り替わる幅。これより広いPC幅ではヘッダーを隠さない
+  const narrowScreen = window.matchMedia("(max-width: 860px)");
+
   let state: HeaderScrollState = { hidden: false, anchorY: window.scrollY };
   // スクロールイベントは1フレームに何度も来るため、描画のタイミングで1回だけ判定する
   let frameRequested = false;
@@ -28,6 +31,7 @@ document.addEventListener("astro:page-load", () => {
       scrollY: window.scrollY,
       maxScrollY: document.documentElement.scrollHeight - window.innerHeight,
       menuOpen: nav.classList.contains("open"),
+      wideScreen: !narrowScreen.matches,
     });
     header.classList.toggle("header-hidden", state.hidden);
   };
@@ -41,5 +45,9 @@ document.addEventListener("astro:page-load", () => {
     },
     { signal: abortController.signal, passive: true },
   );
+  // スクロールせずに窓をPC幅へ広げたときも、隠れたヘッダーを出す
+  narrowScreen.addEventListener("change", update, {
+    signal: abortController.signal,
+  });
   update();
 });

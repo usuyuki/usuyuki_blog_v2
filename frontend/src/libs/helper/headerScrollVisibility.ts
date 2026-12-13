@@ -14,19 +14,21 @@ export type HeaderScrollInput = {
   // スクロールできる最大位置。iOSのバウンスでこれを超えた分を戻した量に数えないために使う
   maxScrollY: number;
   menuOpen: boolean;
+  // PC幅(ハンバーガーメニューに切り替わらない幅)ではヘッダーを隠さない
+  wideScreen: boolean;
 };
 
 /**
  * スクロール位置からヘッダーを隠すかを決める。下へスクロールしたら隠し、
- * 隠れてから REVEAL_DISTANCE 以上戻したら出す。ページ上端付近とメニューを開いている間は常に出す
+ * 隠れてから REVEAL_DISTANCE 以上戻したら出す。ページ上端付近・メニューを開いている間・PC幅では常に出す
  */
 export function nextHeaderScrollState(
   prev: HeaderScrollState,
-  { scrollY, maxScrollY, menuOpen }: HeaderScrollInput,
+  { scrollY, maxScrollY, menuOpen, wideScreen }: HeaderScrollInput,
 ): HeaderScrollState {
   const y = Math.min(Math.max(scrollY, 0), Math.max(maxScrollY, 0));
 
-  if (menuOpen || y <= ALWAYS_SHOW_WITHIN_TOP) {
+  if (menuOpen || wideScreen || y <= ALWAYS_SHOW_WITHIN_TOP) {
     return { hidden: false, anchorY: y };
   }
   if (!prev.hidden) {
