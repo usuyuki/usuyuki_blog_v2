@@ -68,9 +68,10 @@ const isCurrent = (href: string): boolean => {
 		border-bottom: var(--bw) solid var(--color-ink);
 		transition: transform 0.25s ease;
 	}
-	/* 下へスクロールしている間は隠す(hideHeaderOnScroll.ts)。キーボードでヘッダー内にフォーカスしたときは出す。
+	/* 下へスクロールしている間は隠す(hideHeaderOnScroll.ts)。キーボードでヘッダー内にフォーカスしたときとメニューを開いている間は出す。
+	   隠れたままキーボードでメニューを開くとスクロールが起きずheader-hiddenが残るため、メニューの状態もCSSで見る。
 	   transformは隠すときだけ付ける。常に付けるとposition: fixedのメニュー(.global-nav)の基準がヘッダーに変わるため */
-	.site-header.header-hidden:not(:has(:focus-visible)) {
+	.site-header.header-hidden:not(:has(:focus-visible, .global-nav.open)) {
 		transform: translateY(-100%);
 	}
 	@media (prefers-reduced-motion: reduce) {
