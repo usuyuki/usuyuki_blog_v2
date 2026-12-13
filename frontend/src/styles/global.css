@@ -6,6 +6,8 @@
   --max-w: 1240px;
 
   --heder-height: 60px;
+  /* 画面上端に常に出す白い帯(SiteHeader.astroの.status-bar-guard)の高さ */
+  --status-bar-guard-height: 12px;
   --footer-height: 120px;
   --article-max-width: 760px;
   --font-family-main:

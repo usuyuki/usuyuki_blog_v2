@@ -458,9 +458,9 @@ const articleUrl = `${getFrontendUrl()}${Astro.url.pathname}`;
 			left: 0;
 			z-index: 50;
 		}
-		/* ヘッダーが隠れたまま開くと上端に本文が覗くため、画面の上端から覆う */
+		/* ヘッダーが隠れたまま開くと上端に本文が覗くため、上端の白い帯(.status-bar-guard)の直下から覆う */
 		:global(body:has(.site-header.header-hidden)) .toc-modal {
-			top: 0;
+			top: var(--status-bar-guard-height);
 		}
 		.toc-modal.open {
 			pointer-events: auto;
