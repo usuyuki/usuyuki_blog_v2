@@ -12,3 +12,9 @@ blockExoticSubdeps: true
 # trustPolicy: no-downgrade はchokidar@4.0.3(Vite/Astroの依存)を誤検知でブロックするため
 # デフォルトのoffのままにする
 
+# 親パッケージが脆弱な版を指定していて通常の更新では上がらない依存を、修正済みの版に上書きする
+overrides:
+  # prisma@7系の@prisma/configがeffect@3.20.0に固定しているため(GHSA-7589-6fvf-x4pw)
+  "effect@<3.22.1": "^3.22.1"
+  # astroが使うsvgo@4がcss-what@^7を指定しているため(GHSA-4x64-245j-54h4ほか)
+  "css-what@<8.1.0": "^8.1.0"
