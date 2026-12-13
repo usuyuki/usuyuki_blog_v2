@@ -457,6 +457,10 @@ const articleUrl = `${getFrontendUrl()}${Astro.url.pathname}`;
 			bottom: 0;
 			left: 0;
 			z-index: 50;
+			/* 透明でも画面下端に接したfixed要素があるとiOS 26以降のSafariが下のツールバーの裏を白で塗るため、閉じている間は隠す。
+			   閉じるときはパネルが引っ込むアニメーション(0.28s)が終わってから隠す */
+			visibility: hidden;
+			transition: visibility 0s linear 0.28s;
 		}
 		/* ヘッダーが隠れたまま開くと上端に本文が覗くため、画面の上端から覆う */
 		:global(body:has(.site-header.header-hidden)) .toc-modal {
@@ -470,6 +474,8 @@ const articleUrl = `${getFrontendUrl()}${Astro.url.pathname}`;
 		}
 		.toc-modal.open {
 			pointer-events: auto;
+			visibility: visible;
+			transition: none;
 		}
 		.toc-modal-backdrop {
 			position: absolute;

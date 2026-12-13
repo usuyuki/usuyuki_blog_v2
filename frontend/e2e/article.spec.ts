@@ -182,7 +182,7 @@ test.describe("記事詳細ページ", () => {
     await expect(inline.locator(".article-toc")).toBeVisible();
   });
 
-  test("正常系: スマホではINDEXボタンが画面右側に出て、目次パネルが右端から開く", async ({
+  test("正常系: スマホではINDEXボタンが画面右側に出て、目次パネルが右端から開き、閉じている間は隠れる", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -206,7 +206,12 @@ test.describe("記事詳細ページ", () => {
       390 / 2,
     );
 
+    // 閉じている間は下端に接したfixed要素を置かない(iOSのSafariが下のツールバーの裏を白で塗るため)
+    const modal = page.locator("#toc-modal");
+    await expect(modal).toBeHidden();
+
     await floatButton.click();
+    await expect(modal).toBeVisible();
     const panel = page.locator(".toc-modal-panel");
     // スライドインのアニメーション完了後、パネルの右端が画面右端に揃う
     await expect
@@ -215,6 +220,9 @@ test.describe("記事詳細ページ", () => {
         return box ? Math.round(box.x + box.width) : null;
       })
       .toBe(390);
+
+    await page.locator("#toc-modal-label").click();
+    await expect(modal).toBeHidden();
   });
 
   test("存在しない記事は404を返す", async ({ page }) => {
