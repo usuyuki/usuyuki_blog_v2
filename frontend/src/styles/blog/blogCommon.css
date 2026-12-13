@@ -154,7 +154,7 @@
   }
   @supports (-moz-appearance: none) {
     .blog-content pre:not(.mermaid) {
-      scrollbar-color: var(--color-orange) var(--color-ink-border);
+      scrollbar-color: var(--color-accent) var(--color-ink-border);
     }
   }
 
@@ -175,7 +175,7 @@
   }
 
   /* グラフ(言語chartのコードブロックをrenderChart.tsがSSRでSVGにしたもの)。
-     mermaid図と同じく罫線で囲い、系列の色はオレンジ→黒→グレー→薄いグレーの順に塗り、5つ目からは繰り返す */
+     mermaid図と同じく罫線で囲い、系列の色はアクセント色→黒→グレー→薄いグレーの順に塗り、5つ目からは繰り返す */
   .blog-content figure.chart {
     border: var(--bw) solid var(--color-ink);
     padding: 20px 24px;
@@ -235,9 +235,9 @@
     stroke-width: 2;
   }
   .blog-content .chart-series-0 {
-    fill: var(--color-orange);
-    stroke: var(--color-orange);
-    background: var(--color-orange);
+    fill: var(--color-accent);
+    stroke: var(--color-accent);
+    background: var(--color-accent);
   }
   .blog-content .chart-series-1 {
     fill: var(--color-ink);
