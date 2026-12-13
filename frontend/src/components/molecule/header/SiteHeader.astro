@@ -94,13 +94,13 @@ const isCurrent = (href: string): boolean => {
 		isolation: isolate;
 		background: var(--color-paper);
 		border-bottom: var(--bw) solid var(--color-ink);
-		transition: transform 0.25s ease;
+		transition: top 0.25s ease;
 	}
 	/* 下へスクロールしている間は隠す(hideHeaderOnScroll.ts)。キーボードでヘッダー内にフォーカスしたときとメニューを開いている間は出す。
 	   隠れたままキーボードでメニューを開くとスクロールが起きずheader-hiddenが残るため、メニューの状態もCSSで見る。
-	   transformは隠すときだけ付ける。常に付けるとposition: fixedのメニュー(.global-nav)の基準がヘッダーに変わるため */
+	   transformで見た目だけずらすとiOS 26以降のSafariが上端に接したままとみなしてステータスバーを白で塗るため、topで位置ごと画面の外へ出す */
 	.site-header.header-hidden:not(:has(:focus-visible, .global-nav.open)) {
-		transform: translateY(-100%);
+		top: calc(-1 * (var(--heder-height) + var(--bw)));
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.site-header {
