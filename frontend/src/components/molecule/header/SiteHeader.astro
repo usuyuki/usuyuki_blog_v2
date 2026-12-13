@@ -62,14 +62,21 @@ const isCurrent = (href: string): boolean => {
 <style>
 	/* iOS 26以降のSafariは画面上端に接した不透明なfixed要素の背景色でステータスバーを塗るため、ヘッダーと別に常に出す(疑似要素とstickyは拾われない) */
 	.status-bar-guard {
-		position: fixed;
-		top: 0;
-		left: 0;
-		right: 0;
-		z-index: 110;
-		height: var(--status-bar-guard-height);
-		background: var(--color-paper);
-		pointer-events: none;
+		display: none;
+	}
+	/* -webkit-touch-callout はiOSのWebKitだけが対応するため、iOS以外で上端に白い隙間を出さない判定に使う */
+	@supports (-webkit-touch-callout: none) {
+		.status-bar-guard {
+			display: block;
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 110;
+			height: var(--status-bar-guard-height);
+			background: var(--color-paper);
+			pointer-events: none;
+		}
 	}
 	.site-header {
 		position: sticky;
