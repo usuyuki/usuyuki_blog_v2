@@ -78,8 +78,13 @@ const isCurrent = (href: string): boolean => {
 			pointer-events: none;
 		}
 		/* ヘッダーが隠れている間は帯も消し、ステータスバーの裏に本文を見せる。ヘッダーを出すときは上の隙間も白で埋める */
-		.status-bar-guard:has(+ .site-header.header-hidden:not(:has(:focus-visible, .global-nav.open))) {
+		.status-bar-guard:has(+ .site-header.header-hidden) {
 			display: none;
+		}
+		/* キーボードでヘッダー内にフォーカスしたときとメニューを開いている間はヘッダーが出るため、帯も出す(:has()は入れ子にできないので別のルールにする) */
+		.status-bar-guard:has(+ .site-header :focus-visible),
+		.status-bar-guard:has(+ .site-header .global-nav.open) {
+			display: block;
 		}
 	}
 	.site-header {
