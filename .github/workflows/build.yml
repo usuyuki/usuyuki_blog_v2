@@ -1,10 +1,13 @@
-name: Build Docker Image
+name: Build & Deploy
 
 on:
-  pull_request:
+  push:
     branches:
       - main
-    types: [closed]
+
+# 連続でマージした時に、古いコミットのイメージがlatestを上書きしないよう1つずつ実行する
+concurrency:
+  group: deploy-production
 
 jobs:
   push_to_registry:
@@ -40,3 +43,31 @@ jobs:
           cache-from: type=registry,ref=ghcr.io/${{ github.repository_owner }}/usuyuki_blog_v2_astro:buildcache
           cache-to: type=registry,ref=ghcr.io/${{ github.repository_owner }}/usuyuki_blog_v2_astro:buildcache,mode=max
 
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: push_to_registry
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      id-token: write # TailscaleのOIDC認証に使う
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+      - name: Deploy over SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key)
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # 実行する処理はサーバーのauthorized_keysで infra/prod/deploy.sh に固定している
+          ssh -T -i ~/.ssh/deploy_key \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=10 -o ConnectionAttempts=6 -o ServerAliveInterval=30 \
+            root@192.168.37.112

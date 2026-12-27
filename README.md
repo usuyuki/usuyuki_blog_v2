@@ -8,7 +8,7 @@
 
 [![凛としたLint](https://github.com/usuyuki/usuyuki_blog_v2/actions/workflows/lint.yml/badge.svg)](https://github.com/usuyuki/usuyuki_blog_v2/actions/workflows/lint.yml)
 
-[![自動デプロイと初期構築](https://github.com/usuyuki/usuyuki_blog_v2/actions/workflows/deploy.yml/badge.svg)](https://github.com/usuyuki/usuyuki_blog_v2/actions/workflows/deploy.yml)
+[![自動デプロイ](https://github.com/usuyuki/usuyuki_blog_v2/actions/workflows/build.yml/badge.svg)](https://github.com/usuyuki/usuyuki_blog_v2/actions/workflows/build.yml)
 
 # バックエンド
 
@@ -82,5 +82,5 @@ flowchart LR
 ```mermaid
 graph LR
   A[main ブランチマージ] --> B[ghcr.io にコンテナをアップロード]
-  B --> C[VPS 上の Docker で動かす]
+  B --> C[Tailscale経由のSSHで本番サーバーのコンテナを更新]
 ```
