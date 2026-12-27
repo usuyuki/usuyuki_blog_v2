@@ -74,10 +74,9 @@ docker compose down
 docker compose -f compose-prod.yml up -d --build
 ```
 
-Production update (no downtime):
+Production update (no downtime)。普段は`main`へのマージで自動実行される。手動で行う場合は本番サーバーで実行する:
 ```bash
-docker pull ghost:6-alpine && docker pull cloudflare/cloudflared:latest && docker pull mysql:8.4 && docker pull ghcr.io/usuyuki/usuyuki_blog_v2_astro:latest
-docker compose -f compose-prod.yml up -d --remove-orphans
+./infra/prod/deploy.sh
 ```
 
 ### Docker イメージタグの方針
@@ -377,9 +376,8 @@ docker compose -f compose-prod.yml restart astro
 ## Deployment Pipeline
 
 - CI/CD runs on GitHub Actions
-- Pushes to main branch trigger automated deployment
-- Containers are built and pushed to ghcr.io (ghcr.io/usuyuki/usuyuki_blog_v2_astro:latest)
-- Production server pulls and deploys latest containers
+- `main`へのマージで`.github/workflows/build.yml`がastroのイメージをghcr.io (ghcr.io/usuyuki/usuyuki_blog_v2_astro:latest)にpushし、続けて本番へ自動デプロイする
+- デプロイはTailscale経由のSSHで本番サーバーの`infra/prod/deploy.sh`(`git pull` → `docker compose pull` → `up -d --remove-orphans`)を実行する。構成と初回設定は`DEPLOY.md`
 - Cloudflare tunnel provides secure external access in production
 
 ## 見た目の確認とPRのスクリーンショット
