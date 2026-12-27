@@ -7,10 +7,9 @@ cd "$(dirname "$0")/../.."
 git pull --ff-only
 
 # SSH経由では対話シェルの環境変数が読まれず、TUNNEL_TOKENなどが空のままコンテナが作り直されるのを防ぐ
-config_output=$(docker compose -f compose-prod.yml config --quiet 2>&1) || { echo "$config_output" >&2; exit 1; }
-if grep -q "variable is not set" <<<"$config_output"; then
-  echo "$config_output" >&2
-  echo "compose-prod.yml で使う環境変数が未設定です。.env に設定してください" >&2
+# 値の一部が公開ログに出うるため、composeの出力そのものは表示しない
+if ! config_output=$(docker compose -f compose-prod.yml config --quiet 2>&1) || grep -q "variable is not set" <<<"$config_output"; then
+  echo "compose-prod.yml の内容に誤りがあるか、使う環境変数が .env にありません。サーバーで docker compose -f compose-prod.yml config --quiet を実行して確認してください" >&2
   exit 1
 fi
 
