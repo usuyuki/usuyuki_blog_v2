@@ -9,7 +9,7 @@ GitHub Actions ─(Tailscale / OIDC)→ サブネットルーター ─(LAN)→ 
 | 項目 | 内容 |
 |---|---|
 | Tailscale の認証 | OIDC（Workload identity federation）。長期間有効なキーを GitHub に置かない |
-| 届く範囲 | Tailscale のアクセス制御により、`tag:ci` は本番サーバーの 22 番ポートだけ |
+| 届く範囲 | Tailscale のアクセス制御により、`tag:ci-web` は本番サーバーの 22 番ポートだけ |
 | SSH 鍵の権限 | `authorized_keys` の `restrict,command=` により `infra/prod/deploy.sh` の実行だけ |
 | デプロイの処理 | `git pull` → `docker compose pull` → `docker compose up -d --remove-orphans` |
 
@@ -17,7 +17,7 @@ ghost・mysql・cloudflared も、タグの範囲内の最新版に更新され�
 
 ## 初回設定
 
-Tailscale のアクセス制御（`tag:ci`）は umi.mikan と共用する。設定内容は [umi.mikan の DEPLOY.md](https://github.com/project-mikan/umi.mikan/blob/main/DEPLOY.md) を参照。
+Tailscale のアクセス制御（`tag:ci-web`）は umi.mikan と共用する。設定内容は [umi.mikan の DEPLOY.md](https://github.com/project-mikan/umi.mikan/blob/main/DEPLOY.md) を参照。
 
 1. Tailscale の [Trust credentials](https://console.tailscale.com/admin/settings/trust-credentials) で OpenID Connect の認証情報を作る
 
@@ -26,7 +26,7 @@ Tailscale のアクセス制御（`tag:ci`）は umi.mikan と共用する。設
    | Issuer | GitHub |
    | Subject | `repo:usuyuki/usuyuki_blog_v2:environment:production` |
    | Scope | Keys → Auth Keys の Write |
-   | Tags | `tag:ci` |
+   | Tags | `tag:ci-web` |
 
 2. GitHub に `production` environment を作り、`main` からしか使えないようにして secrets を登録する
 
